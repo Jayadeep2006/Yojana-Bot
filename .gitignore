@@ -1,0 +1,11 @@
+__pycache__/
+*.pyc
+*.pyo
+*.pyd
+.venv/
+.env
+.pytest_cache/
+chroma_store/
+yojanabot.db
+_tmp_doc/
+_tmp_doc.zip

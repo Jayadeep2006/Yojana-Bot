@@ -1,0 +1,102 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>YojanaBot Web Chat</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;600;700&family=IBM+Plex+Sans:wght@400;500;600&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="/assets/styles.css" />
+  </head>
+  <body>
+    <div class="bg-shape bg-shape-a"></div>
+    <div class="bg-shape bg-shape-b"></div>
+
+    <main class="app-shell">
+      <aside class="panel side-panel">
+        <div class="brand">YojanaBot</div>
+        <p class="muted">Dynamic multilingual scheme advisor</p>
+
+        <div class="meta-block">
+          <div class="meta-title">Session</div>
+          <div id="session-id" class="mono"></div>
+        </div>
+
+        <div class="meta-block">
+          <div class="meta-title">Extracted Profile</div>
+          <pre id="profile-json" class="json-box">{}</pre>
+        </div>
+      </aside>
+
+      <section class="panel chat-panel">
+        <header class="chat-header">
+          <h1>Web Chat Interface</h1>
+          <p>Type in English, Hindi, Kannada, or Tamil</p>
+        </header>
+
+        <section class="category-strip" aria-label="Scheme categories">
+          <button class="category-card" data-type="agriculture" data-prompt="I want agriculture and farmer schemes">
+            <span class="cat-icon">🌾</span>
+            <span>Agriculture</span>
+          </button>
+          <button class="category-card" data-type="benefits_social" data-prompt="Show benefits and social development schemes">
+            <span class="cat-icon">🤝</span>
+            <span>Benefits & Social</span>
+          </button>
+          <button class="category-card" data-type="business_self_employed" data-prompt="I need business or self-employed support schemes">
+            <span class="cat-icon">🏪</span>
+            <span>Business & Self-employed</span>
+          </button>
+          <button class="category-card" data-type="health_wellness" data-prompt="I need health and wellness schemes">
+            <span class="cat-icon">🩺</span>
+            <span>Health & Wellness</span>
+          </button>
+          <button class="category-card" data-type="education_learning" data-prompt="I am a student. Show education schemes">
+            <span class="cat-icon">📚</span>
+            <span>Education & Learning</span>
+          </button>
+          <button class="category-card" data-type="jobs_skills" data-prompt="I need jobs or skill training schemes">
+            <span class="cat-icon">💼</span>
+            <span>Jobs & Skills</span>
+          </button>
+        </section>
+
+        <div id="chat-window" class="chat-window"></div>
+
+        <div id="typing" class="typing hidden">YojanaBot is thinking...</div>
+
+        <form id="chat-form" class="chat-form">
+          <input
+            id="chat-input"
+            type="text"
+            placeholder="Describe your situation. Example: I am a widow farmer with BPL card."
+            autocomplete="off"
+            required
+          />
+          <button id="send-btn" type="submit">Send</button>
+        </form>
+      </section>
+
+      <aside class="panel side-panel">
+        <div class="meta-title">Matched Schemes</div>
+        <div id="result-meta" class="muted"></div>
+        <div class="result-group-title">Top likely schemes</div>
+        <div id="top-scheme-list" class="scheme-list"></div>
+        <div class="result-group-title">Other possible schemes</div>
+        <div id="scheme-list" class="scheme-list"></div>
+      </aside>
+    </main>
+
+    <template id="message-template">
+      <div class="message-row">
+        <div class="bubble"></div>
+      </div>
+    </template>
+
+    <script src="/assets/app.js" defer></script>
+  </body>
+</html>

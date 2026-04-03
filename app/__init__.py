@@ -1,0 +1,1 @@
+"""YojanaBot application package."""
